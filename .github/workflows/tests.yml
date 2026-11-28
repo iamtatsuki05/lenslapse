@@ -46,6 +46,9 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Install
         run: npm ci
+        # onnxruntime-node (via transformers.js) fetches CUDA binaries on linux-x64 at install; nothing here uses them and the download URL 404s
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
       - name: Type-check
         run: npm run typecheck
       - name: Test
