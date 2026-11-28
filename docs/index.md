@@ -9,6 +9,8 @@ knowledge — plus a `pip install lenslapse` local probe server for your own mod
 - **Project page**: <https://lenslapse.iamtatsuki05.com/about/>
 - **Source**: <https://github.com/iamtatsuki05/lenslapse>
 - **PyPI**: <https://pypi.org/project/lenslapse/>
+- **Converted checkpoints (HF)**: <https://huggingface.co/iamtatsuki05/lenslapse-onnx>
+- **Demo video**: <https://www.youtube.com/watch?v=OBnvG9Ru3j8>
 
 ```{toctree}
 :maxdepth: 2

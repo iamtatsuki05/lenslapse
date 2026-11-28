@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lenslapse"
-version = "0.1.2"
+version = "0.1.3"
 description = "In-browser logit lens over training checkpoints: conversion pipeline and local probe server"
 authors = [{ name = "Tatsuki Okada", email = "tatsukio0522@gmail.com" }]
 license = { file = "LICENSE" }
@@ -48,7 +48,10 @@ dependencies = [
 [project.urls]
 Homepage = "https://lenslapse.iamtatsuki05.com/about/"
 Documentation = "https://lenslapse.iamtatsuki05.com/docs/"
+Repository = "https://github.com/iamtatsuki05/lenslapse"
 Issues = "https://github.com/iamtatsuki05/lenslapse/issues"
+"Live Demo" = "https://lenslapse.iamtatsuki05.com/"
+Paper = "https://aclanthology.org/2026.aacl-demo.9/"
 
 [project.scripts]
 lenslapse = "lenslapse.cli:main"
