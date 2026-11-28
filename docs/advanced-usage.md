@@ -190,6 +190,8 @@ stops rendering fails loudly. Pages deployment copies the HTML under `/docs/` on
 
 ## Publishing to PyPI
 
+The package is published at <https://pypi.org/project/lenslapse/>.
+
 `.github/workflows/publish-pypi.yml` runs the test suite on every push to `main`, then — only if
 `[project].version` in `pyproject.toml` names a version not already on PyPI — builds and uploads
 via [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/) (OIDC; no API token or

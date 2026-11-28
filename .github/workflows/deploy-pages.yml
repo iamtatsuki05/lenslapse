@@ -31,6 +31,9 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
         working-directory: web
+        # onnxruntime-node (via transformers.js) fetches CUDA binaries on linux-x64 at install; nothing here uses them and the download URL 404s
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
       # deploy is gated on the web suite: a red typecheck/test run must never reach Pages.
       # (The Python test suite is not gated here — the Sphinx build below imports the package,
       # so a broken package already fails this job; the tests themselves gate merges via CI.)

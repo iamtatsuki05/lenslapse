@@ -2,7 +2,7 @@
 
 **A fully in-browser time-lapse for the logit lens: scrub across Pythia's public training checkpoints and watch next-token predictions crystallize from noise into knowledge — layer by layer, with zero backend.**
 
-![The LensLapse interface: logit-lens grid, training-step slider, and trajectory panel for "The capital of Japan is the city of," at step 8,000 — "Tokyo" flashes in and out of the top-1 slot as training progresses.](docs/assets/readme-hero.png)
+![The LensLapse interface: logit-lens grid, training-step slider, and trajectory panel for "The capital of Japan is the city of," at step 8,000 — "Tokyo" flashes in and out of the top-1 slot as training progresses.](https://raw.githubusercontent.com/iamtatsuki05/lenslapse/main/docs/assets/readme-hero.png)
 
 - **Paper (AACL-IJCNLP 2026 System Demonstrations):** https://aclanthology.org/2026.aacl-demo.9/ — see [Citation](#citation)
 - **Live demo:** https://lenslapse.iamtatsuki05.com/ (works in any modern browser; WebGPU used when available, WASM otherwise)
@@ -10,8 +10,9 @@
 - **Converted checkpoints (HF):** https://huggingface.co/iamtatsuki05/lenslapse-onnx
 - **Demo video:** https://www.youtube.com/watch?v=OBnvG9Ru3j8
 - **Documentation:** https://lenslapse.iamtatsuki05.com/docs/ (guides + API reference)
+- **PyPI:** https://pypi.org/project/lenslapse/ (`pip install lenslapse`)
 
-![Clicking play scrubs the whole slider automatically: the grid crystallizes from noise into "Tokyo," layer by layer.](docs/assets/readme-playback.gif)
+![Clicking play scrubs the whole slider automatically: the grid crystallizes from noise into "Tokyo," layer by layer.](https://raw.githubusercontent.com/iamtatsuki05/lenslapse/main/docs/assets/readme-playback.gif)
 
 ## Eleven shipped models, one architecture-generic recipe
 
@@ -52,7 +53,7 @@ run `scripts/bundle_webapp.sh` after changing `web/` to refresh the packaged she
 Models too large for your laptop can run on a GPU machine instead: start `lenslapse server` there
 (CUDA is picked up automatically; `--device-map` and `--dtype bfloat16` help with very large models)
 and forward port 8017 over SSH. See
-[On a remote GPU machine](docs/advanced-usage.md#on-a-remote-gpu-machine).
+[On a remote GPU machine](https://lenslapse.iamtatsuki05.com/docs/advanced-usage.html#on-a-remote-gpu-machine).
 
 ## Why
 
@@ -78,7 +79,7 @@ Key property: `lens(hidden[-1]) == model logits` **exactly** (validated per chec
 
 ## Advanced usage
 
-See [`docs/advanced-usage.md`](docs/advanced-usage.md) for: local development setup, converting
+See [Advanced usage](https://lenslapse.iamtatsuki05.com/docs/advanced-usage.html) (`docs/advanced-usage.md`) for: local development setup, converting
 checkpoints & precomputing lens data, adding your own model (Hub or local), running the local
 probe server for heavy models, scripting every feature from the CLI, probe reproducibility, and
 benchmarking. The same guides plus a full API reference are rendered at

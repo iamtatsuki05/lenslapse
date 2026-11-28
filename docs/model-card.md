@@ -34,7 +34,10 @@ three multilingual suites and, separately, four more decoder architecture famili
 otherwise change the recipe's own claim (see Contents below for the full list and what's proved by
 each one).
 
+- **Paper:** https://aclanthology.org/2026.aacl-demo.9/
 - **Code:** https://github.com/iamtatsuki05/lenslapse
+- **PyPI:** https://pypi.org/project/lenslapse/
+- **Documentation:** https://lenslapse.iamtatsuki05.com/docs/
 - **Project page:** https://lenslapse.iamtatsuki05.com/about/
 - **Demo video:** https://www.youtube.com/watch?v=OBnvG9Ru3j8
 
