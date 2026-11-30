@@ -58,13 +58,14 @@ jobs:
           else
             echo "release_exists=false" >> "$GITHUB_OUTPUT"
           fi
-      # before the upload: a missing CHANGELOG section must fail the run while nothing is published yet
+      # before the upload: a missing CHANGELOG section must fail the run while nothing is published yet.
+      # Written to RUNNER_TEMP because hatchling's sdist would pick up an untracked file in the checkout.
       - name: Write release notes
         if: steps.check.outputs.release_exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.check.outputs.version }}
-        run: python3 scripts/release_notes.py --version "$VERSION" --target "$GITHUB_SHA" > release-notes.md
+        run: python3 scripts/release_notes.py --version "$VERSION" --target "$GITHUB_SHA" > "$RUNNER_TEMP/release-notes.md"
       - name: Build
         if: steps.check.outputs.already_published == 'false'
         run: uv build
@@ -78,7 +79,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.check.outputs.version }}
-        run: gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file release-notes.md --latest
+        run: gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md" --latest
       - name: Skip (version already published)
         if: steps.check.outputs.already_published == 'true'
         run: |

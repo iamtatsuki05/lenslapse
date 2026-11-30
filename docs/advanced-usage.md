@@ -205,7 +205,8 @@ of `CHANGELOG.md`, then every PR merged since the previous tag as "Title (#N) by
 by the `enhancement`, `bug`, `documentation`, and `dependencies` labels), a "Community
 contributions" section crediting contributors outside the maintainers, and the compare link. Add
 the CHANGELOG section in the PR that bumps the version: if it is missing, the run fails before
-anything is uploaded.
+anything is uploaded. Versions must be plain `X.Y.Z` (no `rc`/`.post` suffixes), and PRs from the
+`develop` branch into `main` are left out because the PRs they bring in are listed individually.
 
 One-time setup, before the workflow's first real (non-skipped) run: on PyPI, under
 [your account's publishing settings](https://pypi.org/manage/account/publishing/), add a **pending

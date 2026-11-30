@@ -16,6 +16,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 MAINTAINER_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
+# long-lived branches whose PRs into main only promote changes already listed via their own PRs
+INTEGRATION_BRANCHES = {"develop"}
 # first matching label wins; PRs with none of these go under "Other changes"
 CATEGORIES = [
     ("New features", {"enhancement"}),
@@ -60,10 +62,12 @@ def previous_tag(tags: list[str], version: str) -> str | None:
     return max(older)[1] if older else None
 
 
-def pr_numbers(generated: str) -> list[int]:
+def pr_numbers(generated: str, repo: str) -> list[int]:
     """PR numbers in the order GitHub's generated "What's Changed" list gives them."""
     changed = generated.split("## New Contributors")[0]
-    return [int(n) for n in dict.fromkeys(re.findall(r"/pull/(\d+)", changed))]
+    # anchored to the line end: a PR title may itself contain another PR's URL
+    found = re.findall(rf" in https://github\.com/{re.escape(repo)}/pull/(\d+)$", changed, re.M)
+    return [int(n) for n in dict.fromkeys(found)]
 
 
 def first_time_contributors(generated: str) -> set[str]:
@@ -71,10 +75,9 @@ def first_time_contributors(generated: str) -> set[str]:
 
 
 def drop_promotions(prs: list[PullRequest]) -> list[PullRequest]:
-    """Drop PRs that only merge an integration branch (e.g. develop -> main) whose own PRs are listed."""
-    bases = {pr.base_ref for pr in prs}
-    # a fork's head is often named main, so only this repo's own branches count
-    return [pr for pr in prs if not (pr.head_in_repo and pr.head_ref in bases)]
+    """Drop PRs that only merge an integration branch into another (e.g. develop -> main)."""
+    # a fork may name its head branch develop too, so only this repo's own branches count
+    return [pr for pr in prs if not (pr.head_in_repo and pr.head_ref in INTEGRATION_BRANCHES)]
 
 
 def render(
@@ -124,7 +127,10 @@ def render(
 
 
 def _gh(*args: str) -> str:
-    return subprocess.run(["gh", "api", *args], check=True, capture_output=True, text=True).stdout
+    result = subprocess.run(["gh", "api", *args], capture_output=True, text=True)
+    if result.returncode != 0:
+        raise SystemExit(f"gh api {' '.join(args)} failed:\n{result.stderr.strip()}")
+    return result.stdout
 
 
 def _fetch_pr(repo: str, number: int) -> PullRequest:
@@ -160,7 +166,7 @@ def main() -> None:
         request += ["-f", f"previous_tag_name={prev}"]
     generated = json.loads(_gh(*request))["body"]
 
-    prs = drop_promotions([_fetch_pr(args.repo, n) for n in pr_numbers(generated)])
+    prs = drop_promotions([_fetch_pr(args.repo, n) for n in pr_numbers(generated, args.repo)])
     sys.stdout.write(
         render(
             repo=args.repo,

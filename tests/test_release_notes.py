@@ -26,6 +26,7 @@ First release.
 GENERATED = """## What's Changed
 * Fix A by @alice in https://github.com/o/r/pull/12
 * Add B by @owner in https://github.com/o/r/pull/10
+* Port https://github.com/other/x/pull/999 by @bob in https://github.com/o/r/pull/13
 * Fix A by @alice in https://github.com/o/r/pull/12
 
 ## New Contributors
@@ -70,15 +71,18 @@ def test_previous_tag_picks_highest_older_semver() -> None:
 
 
 def test_generated_notes_parsing() -> None:
-    assert pr_numbers(GENERATED) == [12, 10]
+    assert pr_numbers(GENERATED, "o/r") == [12, 10, 13]
     assert first_time_contributors(GENERATED) == {"alice"}
 
 
-def test_drop_promotions_keeps_fork_heads_named_like_a_base() -> None:
+def test_drop_promotions_drops_only_integration_branch_merges() -> None:
     feature = pr(1, base_ref="develop")
     promotion = pr(2, head_ref="develop")
-    fork = pr(3, head_ref="main", head_in_repo=False, author="alice", association="CONTRIBUTOR")
-    assert drop_promotions([feature, promotion, fork]) == [feature, fork]
+    fork = pr(3, head_ref="develop", head_in_repo=False, author="alice", association="CONTRIBUTOR")
+    stacked_base = pr(4, head_ref="feat/a")
+    stacked_top = pr(5, head_ref="feat/b", base_ref="feat/a")
+    kept = [feature, fork, stacked_base, stacked_top]
+    assert drop_promotions([feature, promotion, fork, stacked_base, stacked_top]) == kept
 
 
 def test_render_credits_community_and_links_compare() -> None:
