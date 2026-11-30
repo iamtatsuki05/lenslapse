@@ -110,6 +110,7 @@ quote-style = "double"
 
 [tool.mypy]
 python_version = "3.12"
+mypy_path = "scripts"
 disallow_untyped_defs = true
 warn_unused_ignores = true
 warn_redundant_casts = true
@@ -123,4 +124,5 @@ follow_imports = "skip"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
 addopts = "-q"

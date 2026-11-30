@@ -199,9 +199,14 @@ GitHub secret to manage). Bump the version before merging to cut a new release; 
 just run the tests and skip the upload step.
 
 The same run also tags the merged commit `v<version>` and creates a
-[GitHub release](https://github.com/iamtatsuki05/lenslapse/releases) whose notes are that
-version's `## [<version>]` section of `CHANGELOG.md`. Add that section in the PR that bumps the
-version: if it is missing, the run fails before anything is uploaded.
+[GitHub release](https://github.com/iamtatsuki05/lenslapse/releases). `scripts/release_notes.py`
+writes its notes in the style of huggingface/transformers: the version's `## [<version>]` section
+of `CHANGELOG.md`, then every PR merged since the previous tag as "Title (#N) by @author" (grouped
+by the `enhancement`, `bug`, `documentation`, and `dependencies` labels), a "Community
+contributions" section crediting contributors outside the maintainers, and the compare link. Add
+the CHANGELOG section in the PR that bumps the version: if it is missing, the run fails before
+anything is uploaded. Versions must be plain `X.Y.Z` (no `rc`/`.post` suffixes), and PRs from the
+`develop` branch into `main` are left out because the PRs they bring in are listed individually.
 
 One-time setup, before the workflow's first real (non-skipped) run: on PyPI, under
 [your account's publishing settings](https://pypi.org/manage/account/publishing/), add a **pending

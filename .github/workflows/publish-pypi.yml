@@ -4,8 +4,9 @@ name: Publish to PyPI
 # names a version not already on PyPI -- PyPI rejects re-uploading an existing version outright,
 # so without this check every merge after the first would fail. Bump the version before merging
 # to cut a new release; merges that don't just skip the publish step (tests still run).
-# The same run tags the commit v<version> and creates a GitHub release whose notes are that
-# version's section of CHANGELOG.md, so add the section in the same PR as the bump.
+# The same run tags the commit v<version> and creates a GitHub release. Its notes open with that
+# version's section of CHANGELOG.md (add it in the same PR as the bump) and then list the merged
+# PRs with their authors (scripts/release_notes.py).
 on:
   push:
     branches: [main]
@@ -24,6 +25,7 @@ jobs:
     permissions:
       id-token: write # Trusted Publishing (OIDC) -- no PyPI API token/secret needed
       contents: write # create the v<version> tag and GitHub release
+      pull-requests: read # release notes read each merged PR's author, labels and branches
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -56,18 +58,14 @@ jobs:
           else
             echo "release_exists=false" >> "$GITHUB_OUTPUT"
           fi
-      # before the upload: a missing CHANGELOG section must fail the run while nothing is published yet
-      - name: Extract release notes from CHANGELOG.md
+      # before the upload: a missing CHANGELOG section must fail the run while nothing is published yet.
+      # Written to RUNNER_TEMP because hatchling's sdist would pick up an untracked file in the checkout.
+      - name: Write release notes
         if: steps.check.outputs.release_exists == 'false'
         env:
+          GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.check.outputs.version }}
-        run: |
-          awk -v head="## [$VERSION]" 'index($0, head) == 1 { found = 1; next } found && /^## \[|^\[[^]]+\]: / { exit } found' CHANGELOG.md > release-notes.md
-          if ! grep -q '[^[:space:]]' release-notes.md; then
-            echo "::error file=CHANGELOG.md::No '## [$VERSION]' section in CHANGELOG.md -- add one before releasing $VERSION."
-            exit 1
-          fi
-          printf '\n**PyPI:** https://pypi.org/project/lenslapse/%s/ (%s)\n' "$VERSION" "\`pip install lenslapse==$VERSION\`" >> release-notes.md
+        run: python3 scripts/release_notes.py --version "$VERSION" --target "$GITHUB_SHA" > "$RUNNER_TEMP/release-notes.md"
       - name: Build
         if: steps.check.outputs.already_published == 'false'
         run: uv build
@@ -81,7 +79,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.check.outputs.version }}
-        run: gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file release-notes.md --latest
+        run: gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md" --latest
       - name: Skip (version already published)
         if: steps.check.outputs.already_published == 'true'
         run: |
