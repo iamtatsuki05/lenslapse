@@ -198,6 +198,11 @@ via [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/) (OIDC; 
 GitHub secret to manage). Bump the version before merging to cut a new release; merges that don't
 just run the tests and skip the upload step.
 
+The same run also tags the merged commit `v<version>` and creates a
+[GitHub release](https://github.com/iamtatsuki05/lenslapse/releases) whose notes are that
+version's `## [<version>]` section of `CHANGELOG.md`. Add that section in the PR that bumps the
+version: if it is missing, the run fails before anything is uploaded.
+
 One-time setup, before the workflow's first real (non-skipped) run: on PyPI, under
 [your account's publishing settings](https://pypi.org/manage/account/publishing/), add a **pending
 publisher** for a new project named `lenslapse` with:
