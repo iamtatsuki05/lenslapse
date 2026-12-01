@@ -1,22 +1,41 @@
-# LensLapse ⧖
+<h1 align="center">LensLapse ⧖</h1>
 
-**A fully in-browser time-lapse for the logit lens: scrub across Pythia's public training checkpoints and watch next-token predictions crystallize from noise into knowledge — layer by layer, with zero backend.**
+<p align="center">
+  <b>A fully in-browser time-lapse for the logit lens: scrub across Pythia's public training checkpoints and watch next-token predictions crystallize from noise into knowledge — layer by layer, with zero backend.</b>
+</p>
 
-![The LensLapse interface: logit-lens grid, training-step slider, and trajectory panel for "The capital of Japan is the city of," at step 8,000 — "Tokyo" flashes in and out of the top-1 slot as training progresses.](docs/assets/readme-hero.png)
+<p align="center">
+  <a href="https://aclanthology.org/2026.aacl-demo.9/"><img alt="Paper: AACL-IJCNLP 2026 Demo" src="https://img.shields.io/badge/Paper-AACL--IJCNLP%202026%20Demo-ed1c24"></a>
+  <a href="https://lenslapse.iamtatsuki05.com/"><img alt="Live demo" src="https://img.shields.io/badge/Live%20demo-lenslapse.iamtatsuki05.com-2ea44f"></a>
+  <a href="https://lenslapse.iamtatsuki05.com/about/"><img alt="Project page" src="https://img.shields.io/badge/Project-page-blue"></a>
+  <a href="https://lenslapse.iamtatsuki05.com/docs/"><img alt="Documentation" src="https://img.shields.io/badge/Docs-guides%20%2B%20API-informational"></a>
+  <a href="https://www.youtube.com/watch?v=OBnvG9Ru3j8"><img alt="Demo video" src="https://img.shields.io/badge/YouTube-demo%20video-FF0000?logo=youtube&logoColor=white"></a>
+</p>
+<p align="center">
+  <a href="https://pypi.org/project/lenslapse/"><img alt="PyPI" src="https://img.shields.io/pypi/v/lenslapse"></a>
+  <a href="https://pypi.org/project/lenslapse/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/lenslapse"></a>
+  <a href="https://huggingface.co/iamtatsuki05/lenslapse-onnx"><img alt="Hugging Face checkpoints" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-lenslapse--onnx-yellow"></a>
+  <a href="https://github.com/iamtatsuki05/lenslapse/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/iamtatsuki05/lenslapse/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
+</p>
 
-- **Live demo:** https://iamtatsuki05.github.io/lenslapse/ (works in any modern browser; WebGPU used when available, WASM otherwise)
-- **Project page:** https://iamtatsuki05.github.io/lenslapse/about/
-- **Converted checkpoints (HF):** https://huggingface.co/iamtatsuki05/lenslapse-onnx
-- **Demo video:** https://www.youtube.com/watch?v=OBnvG9Ru3j8
-- **Documentation:** https://iamtatsuki05.github.io/lenslapse/docs/ (guides + API reference)
+<p align="center">
+  <img alt="The LensLapse interface: logit-lens grid, training-step slider, and trajectory panel for &quot;The capital of Japan is the city of,&quot; at step 8,000 — &quot;Tokyo&quot; flashes in and out of the top-1 slot as training progresses." src="https://raw.githubusercontent.com/iamtatsuki05/lenslapse/main/docs/assets/readme-hero.png">
+</p>
 
-![Clicking play scrubs the whole slider automatically: the grid crystallizes from noise into "Tokyo," layer by layer.](docs/assets/readme-playback.gif)
+<p align="center">
+  Works in any modern browser (WebGPU when available, WASM otherwise) · <code>pip install lenslapse</code> · <a href="#citation">Citation</a>
+</p>
+
+<p align="center">
+  <img alt="Clicking play scrubs the whole slider automatically: the grid crystallizes from noise into &quot;Tokyo,&quot; layer by layer." src="https://raw.githubusercontent.com/iamtatsuki05/lenslapse/main/docs/assets/readme-playback.gif">
+</p>
 
 ## Eleven shipped models, one architecture-generic recipe
 
 | Model | Params | Checkpoints | Languages |
 |---|---|---|---|
-| Pythia 14M / 70M / 160M | 14M–160M | 20 training steps each | English |
+| Pythia 14M / 70M / 160M | 14M–160M | 38 training steps (14M/70M) or 20 (160M) for curated prompts; 20 each for live probing | English |
 | GPT-2 | 124M | final checkpoint | English |
 | MAP-Neo | 250M | 8 training steps (Hub subfolders) | Chinese/English |
 | BAAI Aquila | 135M | 6 training steps (Hub subfolders) | Chinese/English |
@@ -32,7 +51,7 @@ Switchable in the header, each labeled by its documented language support ("Mult
 
 - **One-click figure export**: the current view (grid + trajectory + metadata) downloads as a publication-ready PNG (3× pixel density) or PDF.
 - Curated prompts are **instant**: logit-lens grids across training checkpoints are precomputed (fp32) and served as static JSON.
-- Free-text prompts run **live**, in your browser or on a connected probe server: one click probes every checkpoint automatically (not just the current one), so the same ▶ playback that animates curated prompts works for anything you type, and comparing two models falls back to a live probe when one of them has no precomputed match for the prompt — your prompt never leaves your device unless a probe server is connected. MAP-Neo and Aquila's tokenizers rely on custom Python code with no browser-compatible fast-tokenizer equivalent, so free-text live probing those two specifically needs a connected probe server; their curated prompts are unaffected.
+- Free-text prompts run **live**, in your browser or on a connected probe server: one click probes every checkpoint automatically, so the same ▶ playback that animates curated prompts works for anything you type, and comparing two models falls back to a live probe when one of them has no precomputed match for the prompt — your prompt never leaves your device unless a probe server is connected. MAP-Neo and Aquila's tokenizers rely on custom Python code with no browser-compatible fast-tokenizer equivalent, so free-text live probing those two specifically needs a connected probe server; their curated prompts are unaffected.
 
 ## Quick start: probe your own models (no checkout needed)
 
@@ -47,6 +66,11 @@ Click **⚙ models** in the header, pick a Hugging Face id or press **📁 Brows
 checkpoint folder with your OS's file dialog, and probe it live — no ONNX conversion, no config
 files. (In a checkout, `uv run lenslapse server` serves your own `web/dist` build instead;
 run `scripts/bundle_webapp.sh` after changing `web/` to refresh the packaged shell.)
+
+Models too large for your laptop can run on a GPU machine instead: start `lenslapse server` there
+(CUDA is picked up automatically; `--device-map` and `--dtype bfloat16` help with very large models)
+and forward port 8017 over SSH. See
+[On a remote GPU machine](https://lenslapse.iamtatsuki05.com/docs/advanced-usage.html#on-a-remote-gpu-machine).
 
 ## Why
 
@@ -72,17 +96,40 @@ Key property: `lens(hidden[-1]) == model logits` **exactly** (validated per chec
 
 ## Advanced usage
 
-See [`docs/advanced-usage.md`](docs/advanced-usage.md) for: local development setup, converting
+See [Advanced usage](https://lenslapse.iamtatsuki05.com/docs/advanced-usage.html) (`docs/advanced-usage.md`) for: local development setup, converting
 checkpoints & precomputing lens data, adding your own model (Hub or local), running the local
 probe server for heavy models, scripting every feature from the CLI, probe reproducibility, and
 benchmarking. The same guides plus a full API reference are rendered at
-https://iamtatsuki05.github.io/lenslapse/docs/.
+https://lenslapse.iamtatsuki05.com/docs/.
 
 ## Deploy (zero cost)
 
 1. Upload the converted models to a public Hugging Face model repo and set `HF_DEFAULT` in `web/src/live.ts`.
 2. `npm run build`, publish `web/dist/` to GitHub Pages (workflow in `.github/workflows/deploy-pages.yml`).
 3. There is no step 3 — no server, no keys, no bills. See `docs/deployment.md`.
+
+## Citation
+
+If you use LensLapse, please cite our AACL-IJCNLP 2026 System Demonstrations paper:
+
+```bibtex
+@inproceedings{okada-etal-2026-lenslapse,
+    title = "{L}ens{L}apse: In-Browser Logit Lens for Interactive Exploration of Language Model Training Dynamics",
+    author = "Okada, Tatsuki  and
+      Sakai, Yusuke  and
+      Watanabe, Taro",
+    editor = "Zhang, Ningyu  and
+      Wijaya, Derry",
+    booktitle = "Proceedings of the 15th International Joint Conference on Natural Language Processing and the 5th Conference of the {A}sia-Pacific Chapter of the {A}ssociation for {C}omputational {L}inguistics: System Demonstrations",
+    month = nov,
+    year = "2026",
+    address = "Hengqin, China",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.aacl-demo.9/",
+    pages = "66--73",
+    ISBN = "979-8-89176-441-5"
+}
+```
 
 ## License
 

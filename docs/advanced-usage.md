@@ -106,6 +106,28 @@ an fp16 forward already flips 5/56 late-checkpoint top-1s, so `--dtype float16/b
 (halving memory for heavy models) is an explicit opt-in, and results at different dtypes
 never replay for one another in the probe cache.
 
+### On a remote GPU machine
+
+To probe a model that only fits on a lab GPU server or a cluster node, run the server there and
+forward its port over SSH. The server stays bound to `127.0.0.1`, so the unauthenticated
+management API is never exposed on the network.
+
+```bash
+# on the GPU machine (inside an allocated job on a Slurm cluster)
+pip install lenslapse
+lenslapse server --dtype bfloat16 --device-map --extra my-big-model=<hf-model-id>:final
+
+# on your laptop: forward local port 8017 to the server's 8017
+ssh -N -L 8017:localhost:8017 <gpu-host>
+```
+
+Then open `http://localhost:8017/`, which serves the bundled app already connected to the
+server, or `https://lenslapse.iamtatsuki05.com/?probe=http://localhost:8017` to use the deployed
+app. If the server runs on a compute node that you reach through a login node, forward through
+it: `ssh -N -L 8017:<compute-node>:8017 <login-node>`. In that case the server must listen where
+the login node can reach it, so start it with `--host <compute-node-address>` and remember that
+anyone on that internal network can then reach the management API.
+
 ## Script it: the CLI mirrors the UI
 
 Every interactive feature also runs headless from the terminal (`probe --json` prints the
@@ -155,7 +177,7 @@ execution providers (WebGPU/WASM), emulated CPU throttling, model sizes, and pro
 ## Building the docs
 
 The documentation site (these guides plus a Sphinx-autodoc API reference, deployed at
-<https://iamtatsuki05.github.io/lenslapse/docs/>) builds with:
+<https://lenslapse.iamtatsuki05.com/docs/>) builds with:
 
 ```bash
 sh scripts/build_docs.sh   # regenerates docs/api/ from src/lenslapse, renders docs/_build/html
@@ -168,11 +190,23 @@ stops rendering fails loudly. Pages deployment copies the HTML under `/docs/` on
 
 ## Publishing to PyPI
 
+The package is published at <https://pypi.org/project/lenslapse/>.
+
 `.github/workflows/publish-pypi.yml` runs the test suite on every push to `main`, then — only if
 `[project].version` in `pyproject.toml` names a version not already on PyPI — builds and uploads
 via [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/) (OIDC; no API token or
 GitHub secret to manage). Bump the version before merging to cut a new release; merges that don't
 just run the tests and skip the upload step.
+
+The same run also tags the merged commit `v<version>` and creates a
+[GitHub release](https://github.com/iamtatsuki05/lenslapse/releases). `scripts/release_notes.py`
+writes its notes in the style of huggingface/transformers: the version's `## [<version>]` section
+of `CHANGELOG.md`, then every PR merged since the previous tag as "Title (#N) by @author" (grouped
+by the `enhancement`, `bug`, `documentation`, and `dependencies` labels), a "Community
+contributions" section crediting contributors outside the maintainers, and the compare link. Add
+the CHANGELOG section in the PR that bumps the version: if it is missing, the run fails before
+anything is uploaded. Versions must be plain `X.Y.Z` (no `rc`/`.post` suffixes), and PRs from the
+`develop` branch into `main` are left out because the PRs they bring in are listed individually.
 
 One-time setup, before the workflow's first real (non-skipped) run: on PyPI, under
 [your account's publishing settings](https://pypi.org/manage/account/publishing/), add a **pending
