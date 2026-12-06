@@ -22,7 +22,7 @@
     "playwright": "^1.61.1",
     "serve-static": "^2.2.1",
     "typescript": "^7.0.2",
-    "vite": "^6.3.0",
+    "vite": "^6.4.6",
     "vitest": "^3.2.7"
   }
 }
