@@ -1,8 +1,6 @@
 # LensLapse
 
-An in-browser logit lens over training checkpoints: scrub a slider across a model's public
-checkpoints and watch per-layer, per-position predictions crystallize from frequency bias into
-knowledge — plus a `pip install lenslapse` local probe server for your own models.
+LensLapse is an in-browser logit-lens viewer across language model training checkpoints. The logit lens projects each transformer layer's hidden state onto the output vocabulary, so you can inspect next-token predictions at every layer. Scrub a slider across public checkpoints for 11 shipped models (including Pythia, BLOOM, MAP-Neo, and Aquila) to see how per-layer, per-position predictions shift from token frequency bias to factual and syntactic knowledge. To probe your own models, install the package with `pip install lenslapse` and run the local probe server.
 
 - **Paper** (AACL-IJCNLP 2026 System Demonstrations): <https://aclanthology.org/2026.aacl-demo.9/>
 - **Live demo**: <https://lenslapse.iamtatsuki05.com/>

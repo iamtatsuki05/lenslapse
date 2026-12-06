@@ -5,4 +5,4 @@ Install with `pip install lenslapse` and run `lenslapse server` to serve the web
 Documentation: https://lenslapse.iamtatsuki05.com/docs/
 """
 
-__version__ = "0.1.3"
+__version__ = "0.1.4"

@@ -3,6 +3,12 @@
 Notable changes to the `lenslapse` package, the web app, and the docs.
 Versions follow the [PyPI releases](https://pypi.org/project/lenslapse/#history).
 
+## [0.1.4] - 2026-12-06
+
+- Clarified the README and documentation guides (`docs/index.md`, `docs/advanced-usage.md`, `docs/deployment.md`, and `docs/model-card.md`), removing figurative wording and organizing model specs, fidelity numbers, and license attributions into tables.
+- Centered the README header and turned the top links into shields.io badges.
+- Added a changelog, social preview image, and automated GitHub releases with transformers-style release notes on PyPI publish.
+
 ## [0.1.3] - 2026-11-28
 
 - The live demo, project page, and docs moved to https://lenslapse.iamtatsuki05.com/, with canonical URLs, OGP, JSON-LD, robots.txt, and sitemap.xml. The old GitHub Pages URL redirects there.
@@ -35,6 +41,7 @@ First release on PyPI.
 - Playback, compare mode, checkpoint-diff view, log-probability coloring, token tracking, and PNG/PDF figure export.
 - `lenslapse server` serves the web app and the probe API on one local port. The CLI also covers `probe`, `trace`, and `models`.
 
+[0.1.4]: https://github.com/iamtatsuki05/lenslapse/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/iamtatsuki05/lenslapse/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/iamtatsuki05/lenslapse/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/iamtatsuki05/lenslapse/compare/v0.1.0...v0.1.1
