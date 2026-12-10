@@ -1,0 +1,50 @@
+name: Render & Layout Lint
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.md"
+      - "**.svg"
+      - "**.png"
+      - "**.gif"
+      - "**.jpg"
+      - "**.jpeg"
+      - "**.webp"
+      - "docs/**"
+      - "web/**"
+      - "paper/img/**"
+      - "paper/figures/**"
+      - ".render-layout.toml"
+      - ".github/workflows/render-layout.yml"
+  pull_request:
+    paths:
+      - "**.md"
+      - "**.svg"
+      - "**.png"
+      - "**.gif"
+      - "**.jpg"
+      - "**.jpeg"
+      - "**.webp"
+      - "docs/**"
+      - "web/**"
+      - "paper/img/**"
+      - "paper/figures/**"
+      - ".render-layout.toml"
+      - ".github/workflows/render-layout.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-layout-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: iamtatsuki05/render-layout-lint@v1
